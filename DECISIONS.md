@@ -10,6 +10,9 @@ Fungusfriend" when Claude Code proposed it and Fungusfriend agreed, and "Claude,
 decided and Fungusfriend hasn't confirmed. Entries up to 2026-12-08 were backfilled from a review of the work
 sessions.
 
+A superseded entry gets ❌ and a strikethrough on its heading, as in `### ❌ ~~Old decision~~`, and a **Status:** line
+saying what replaced it.
+
 ---
 
 ### Feature set from the spec
