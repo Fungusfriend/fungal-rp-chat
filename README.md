@@ -83,7 +83,6 @@ Text colours: `Zomboid\Lua\FungalRPChat.ini`.
 
 Bug reports, fixes and translations are welcome: see the shared
 [contributing guide](https://github.com/Fungusfriend/pz-tools/blob/main/CONTRIBUTING.md) in pz-tools.
-Every commit needs a DCO sign-off (`git commit -s`), and AI-generated parts must be disclosed in the pull request.
 
 ## License
 
