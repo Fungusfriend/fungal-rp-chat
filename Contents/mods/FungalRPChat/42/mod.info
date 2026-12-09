@@ -1,0 +1,5 @@
+name=Fungal RP Chat
+id=FungalRPChat
+require=\ChatBubbleFix
+description=Roleplay chat for multiplayer: /me actions, quiet and whisper ranges, custom chat names and colours, an OOC tab, Focus Mode, typing indicators, custom shouts and more. Server and client.
+versionMin=42.0.0

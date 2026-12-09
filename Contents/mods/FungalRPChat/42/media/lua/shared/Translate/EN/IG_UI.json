@@ -1,0 +1,33 @@
+{
+    "IGUI_FRPC_PlaceholderSay": "[Distant Conversation]",
+    "IGUI_FRPC_PlaceholderLow": "[Quiet Conversation]",
+    "IGUI_FRPC_PlaceholderWhisper": "[Whispering]",
+    "IGUI_FRPC_PlaceholderYell": "[Shouting]",
+
+    "IGUI_FRPC_Title_say": "Say",
+    "IGUI_FRPC_Title_low": "Low",
+    "IGUI_FRPC_Title_whisper": "Whisper",
+    "IGUI_FRPC_Title_yell": "Yell",
+    "IGUI_FRPC_Title_me": "Me",
+    "IGUI_FRPC_Title_lme": "Me",
+    "IGUI_FRPC_Title_wme": "Me",
+    "IGUI_FRPC_Title_yme": "Me",
+    "IGUI_FRPC_Title_looc": "LOOC",
+
+    "IGUI_FRPC_Verb_low": "(quietly)",
+    "IGUI_FRPC_Verb_whisper": "(whispers)",
+    "IGUI_FRPC_Verb_yell": "(yells)",
+    "IGUI_FRPC_Verb_lme": "(quietly)",
+    "IGUI_FRPC_Verb_wme": "(subtly)",
+    "IGUI_FRPC_Verb_yme": "(loudly)",
+    "IGUI_FRPC_Verb_faction": "(to their faction)",
+    "IGUI_FRPC_Verb_safehouse": "(to their safehouse)",
+
+    "IGUI_FRPC_NameSet": "Your chat name is now %1.",
+    "IGUI_FRPC_NameReset": "Your chat name is back to %1.",
+    "IGUI_FRPC_NamesDisabled": "This server doesn't allow custom chat names.",
+    "IGUI_FRPC_FocusOn": "Focus Mode on: only conversations within %1 tiles are shown. Shouts still come through.",
+    "IGUI_FRPC_FocusOff": "Focus Mode off: all conversations are shown again.",
+    "IGUI_FRPC_ListenOn": "Listening to %1: other speakers are filtered out.",
+    "IGUI_FRPC_ListenOff": "Stopped listening: all speakers are shown again."
+}

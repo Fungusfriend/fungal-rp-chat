@@ -1,0 +1,60 @@
+# Testing Fungal RP Chat
+
+Almost everything needs two players, so in-game testing needs a dedicated server and two clients. One person can run
+all three on one PC ([`MP-TWO-CLIENTS.md`](https://github.com/Fungusfriend/pz-tools/blob/main/MP-TWO-CLIENTS.md) in
+[pz-tools](https://github.com/Fungusfriend/pz-tools)).
+
+## Offline tests
+
+```powershell
+.\tests\run-tests.ps1
+```
+
+They cover command parsing, grammar fixes, text runs and escaping, colours, hearing rules (range, floors, deaf, hard
+of hearing, placeholders), typing indicator kinds, the action bonus and shout-line splitting, with the game API
+stubbed out. Chat window, bubbles, UI and networking need the in-game cases.
+
+## Setup
+
+- Deploy both mods with pz-tools' [`Deploy-PzMods.ps1`](https://github.com/Fungusfriend/pz-tools/blob/main/Deploy-PzMods.ps1):
+  `Deploy-PzMods.ps1 chat-bubble-fix -NoSteam` and `Deploy-PzMods.ps1 fungal-rp-chat -NoSteam`, then restart whatever
+  was running.
+- Server `servertest.ini`: `Mods=ChatBubbleFix;FungalRPChat`.
+- A (`admin`) and B (`tester2`, not admin, no `-debug`). Put both characters next to each other unless a case says
+  otherwise. Sandbox defaults unless stated (restart the server after changing sandbox options).
+- Watch both clients' `console.txt` for `FungalRPChat`, `ERROR` and `tried to call nil`.
+
+## In-game cases
+
+| # | Case | Pass |
+|---|---|---|
+| 1 | **Say.** A types `hello there. how are you`. Both see `Name: "Hello there. How are you"` in the main tab and a bubble in A's name colour. | [ ] |
+| 2 | **Shortcuts.** A sends `/s`, `/l`, `/w`, `/y`, `/m`, `/lm`, `/wm`, `/ym`, `/lo` messages. Each shows with the right verb (quietly, whispers, yells...) and `/lo` lands in the OOC tab as `(( Name: text ))`. | [ ] |
+| 3 | **Ranges.** B stands 10 tiles away. `/s` arrives, `/l` doesn't (B sees `[Quiet Conversation]`), `/w` doesn't (`[Whispering]`). At 30 tiles `/s` gives `[Distant Conversation]`. At 50 tiles nothing. One floor up: say carries 3 tiles less. | [ ] |
+| 4 | **Yell.** `/y` at 50 tiles arrives; nearby zombies react. | [ ] |
+| 5 | **Actions.** `/me waves. "Over here!"`: `* Name waves. "Over here!"`, the quote in the dialogue colour, bubble `*waves. "Over here!"*`. | [ ] |
+| 6 | **/name.** B: `/name Dr. Smith`. Notice in chat; A sees B's messages as Dr. Smith. `/name` alone resets. B dies and makes a new character: back to the character name. Sandbox AllowCustomNames off: refused with a notice. | [ ] |
+| 7 | **Colours.** B: gear > RP Chat settings. Pick a palette name colour: A sees B's name and bubbles in it. Custom (wheel) + Accept: same. Text colours change only B's view, and survive a restart. | [ ] |
+| 8 | **Drafts.** B types half a message, clicks the world, right-clicks, switches tabs, clicks back in the chat: the text is still there. Enter sends it; the next focus is empty. | [ ] |
+| 9 | **History key.** B presses Up alone: nothing. Holds Left Alt + Up: last sent message. Alt + Down past the newest: the message being typed comes back. | [ ] |
+| 10 | **Tab cycles.** In the main tab, `/s hi` + Tab → `/low hi` → ... keeps `hi`. `/pm te` + Tab completes the username. | [ ] |
+| 11 | **Focus Mode.** A at 10 tiles says something: B sees it. B clicks the crosshair: earlier and new messages from A are hidden, A's bubble becomes a placeholder; A's `/y` still shows. Off: A's hidden messages come back. Focus style Dim: shown small and dark instead. | [ ] |
+| 12 | **Focal speaker.** Three players or an admin + two: B right-clicks A > Listen to A. Only A's messages show; gear menu has Stop listening. | [ ] |
+| 13 | **Notifications.** B turns on the speaker button. A's `/y`, `/s`, `/l`, `/w` play Hey / cough / hey / psst in A's voice, from A's direction. Nothing for B's own messages. | [ ] |
+| 14 | **Typing.** A types `hi` in /say: B sees animated dots over A. A at 5 tiles types `/w hi`: B sees small grey dots. A types `/a hi` in the admin tab: B sees violet `[...]`. A sends or clicks away: dots go. | [ ] |
+| 15 | **Custom shouts.** B sets Shout lines `Over here!; Anyone?` and presses the Shout key: one of them, in B's name colour, zombies react. Sneaking with Sneak shout lines empty: vanilla's sneak shout. | [ ] |
+| 16 | **Hover.** B hovers A's message in the chat: A gets the item-highlight outline and the message a faint band. | [ ] |
+| 17 | **Action bonus.** B (bored) sends a 30-character `/me`: boredom and unhappiness drop by 5. A second one within 120 s: no change. | [ ] |
+| 18 | **Faction local copy.** A in a faction, B not. A: `/f hello`. A's faction members get it in faction chat; B, 5 tiles away, gets `Name (to their faction): "Hello"`. At 10 tiles B gets nothing. | [ ] |
+| 19 | **/pm and /all.** `/pm tester2 hi` reaches B only. `/all hi` shows in the OOC tab (option on) or main tab (off). | [ ] |
+| 20 | **Mute.** B mutes A (vanilla right-click in chat). A's RP messages and bubbles stop for B. | [ ] |
+| 21 | **Invisible.** A `/invisible`: B gets no placeholders or typing indicators from A, but still gets A's messages in range. | [ ] |
+| 22 | **Guide.** `?` button and `/rphelp`: both pages render, ranges match the sandbox. | [ ] |
+| 23 | **Server log.** `Zomboid\Logs\*FungalRPChat.txt` on the server has one line per RP message. | [ ] |
+| 24 | **No errors.** Search both clients' and the server's `console.txt` for `FungalRPChat`, `ERROR` and `tried to call nil`. | [ ] |
+
+## Results
+
+| Build | Date | Pass / fail | Notes |
+|---|---|---|---|
+| | | | Not run in game yet. |
