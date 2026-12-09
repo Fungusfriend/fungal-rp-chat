@@ -4,6 +4,8 @@ description=Roleplay chat for multiplayer servers: talking ranges, /me actions, 
 description=
 description=Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=TODO]Chat Bubble Fix[/url].
 description=
+description=[img]TODO: chat window with RP messages, coloured names and an OOC tab[/img]
+description=
 description=[h2]Features[/h2]
 description=[list]
 description=[*][b]Talking ranges[/b]: /say (/s, 20 tiles), /low (/l, 8), /whisper (/w, 2), /yell (/y, 60). Each floor between you counts as 3 more tiles. Deaf characters can't hear speech; hard of hearing ones hear half as far.
@@ -22,6 +24,7 @@ description=[*][b]Custom shouts[/b]: your own lines for the Shout key, one picke
 description=[*][b]Who said that?[/b]: hover a chat message to outline its sender in the world.
 description=[*][b]Guide[/b]: the ? button or /rphelp opens a command cheat sheet with the server's ranges, and a feature list.
 description=[/list]
+description=[img]TODO: Focus Mode on, with distant messages dimmed[/img]
 description=
 description=[h2]Bonus features[/h2]
 description=[list]

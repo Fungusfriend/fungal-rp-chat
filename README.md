@@ -79,6 +79,11 @@ Text colours: `Zomboid\Lua\FungalRPChat.ini`.
 - Deploy to the dev profiles with [pz-tools](https://github.com/Fungusfriend/pz-tools)' `Deploy-PzMods.ps1`:
   `Deploy-PzMods.ps1 fungal-rp-chat` (with `chat-bubble-fix`).
 
+## Contributing
+
+Bug reports, fixes and translations are welcome: see the shared
+[contributing guide](https://github.com/Fungusfriend/pz-tools/blob/main/CONTRIBUTING.md) in pz-tools.
+
 ## License
 
 Copyright (C) 2026 Fungusfriend. Licensed under the GNU General Public License v3.0 or later (GPL-3.0-or-later):
