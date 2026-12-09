@@ -1,7 +1,7 @@
 # Testing Fungal RP Chat
 
 Almost everything needs two players, so in-game testing needs a dedicated server and two clients. One person can run
-all three on one PC ([`MP-TWO-CLIENTS.md`](https://github.com/Fungusfriend/pz-tools/blob/main/MP-TWO-CLIENTS.md) in
+all three on one PC ([`MP-TWO-CLIENTS.md`](https://github.com/Fungusfriend/pz-tools/blob/main/docs/MP-TWO-CLIENTS.md) in
 [pz-tools](https://github.com/Fungusfriend/pz-tools)).
 
 ## Offline tests
@@ -16,7 +16,7 @@ stubbed out. Chat window, bubbles, UI and networking need the in-game cases.
 
 ## Setup
 
-- Deploy both mods with pz-tools' [`Deploy-PzMods.ps1`](https://github.com/Fungusfriend/pz-tools/blob/main/Deploy-PzMods.ps1):
+- Deploy both mods with pz-tools' [`Deploy-PzMods.ps1`](https://github.com/Fungusfriend/pz-tools/blob/main/scripts/Deploy-PzMods.ps1):
   `Deploy-PzMods.ps1 chat-bubble-fix -NoSteam` and `Deploy-PzMods.ps1 fungal-rp-chat -NoSteam`, then restart whatever
   was running.
 - Server `servertest.ini`: `Mods=ChatBubbleFix;FungalRPChat`.
