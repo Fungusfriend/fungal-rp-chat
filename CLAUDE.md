@@ -2,7 +2,8 @@
 
 ## Scope
 - Multiplayer roleplay chat. Server and client. Requires `ChatBubbleFix` and draws every bubble through
-  `ChatBubbleFix.Bubbles.show`; bubble fixes belong in that repo, RP features here.
+  `ChatBubbleFix.Bubbles.show`; bubble fixes belong in that repo, RP features here. If vanilla fixes the stale
+  bubbles, Chat Bubble Fix is retired, and this mod drops the dependency first (`DECISIONS.md`).
 - RP channels go through the mod's relay (`Net.lua` client, `Server.lua` server), never vanilla chat. Vanilla channels
   (faction, safehouse, /all, /pm, admin) stay on vanilla chat.
 

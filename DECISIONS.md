@@ -118,3 +118,13 @@ text, so an emoji or added word would break links to the entry.
 - **Reason:** The kept steps are vanilla's code. See "Ported game code is not GPL" in pz-tools.
 - **Rejected:** Keeping those steps in `ChatHooks.lua` and `ChatLog.lua`, which are GPL.
 - **By:** Fungusfriend
+
+### Drop the Chat Bubble Fix dependency if vanilla fixes the bubbles
+
+- **Date:** 2026-12-09
+- **Decision:** If and when The Indie Stone fixes the stale say and shout bubbles, this mod is updated to stop
+  requiring Chat Bubble Fix, which is then retired.
+- **Reason:** Chat Bubble Fix is to be retired once vanilla fixes the bug (its `DECISIONS.md`), and this mod draws
+  every bubble through it.
+- **Rejected:** None recorded.
+- **By:** Fungusfriend
