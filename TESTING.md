@@ -11,8 +11,10 @@ all three on one PC ([`MP-TWO-CLIENTS.md`](https://github.com/Fungusfriend/pz-to
 ```
 
 They cover command parsing, grammar fixes, text runs and escaping, colours, hearing rules (range, floors, deaf, hard
-of hearing, placeholders), typing indicator kinds, the action bonus and shout-line splitting, with the game API
-stubbed out. Chat window, bubbles, UI and networking need the in-game cases.
+of hearing, placeholders), typing indicator kinds, the action bonus and shout-line splitting, and the chat window
+hooks (`test_chat_hooks.lua`: which input goes to the relay and which to the replaced function, wrap order, errors in
+wrapped functions, tab blinks), with the game API stubbed out. They don't prove the game calls behave as expected:
+the chat window's look, bubbles, UI and networking need the in-game cases.
 
 ## Setup
 
@@ -54,6 +56,9 @@ stubbed out. Chat window, bubbles, UI and networking need the in-game cases.
 | 24 | **No errors.** Search both clients' and the server's `console.txt` for `FungalRPChat`, `ERROR` and `tried to call nil`. | |
 | 25 | **Bubbles after a timeout, without Chat Bubble Fix.** `Mods=FungalRPChat`. A says something next to B. Time A out on B's client: freeze B for 7 s with pz-tools' `.\scripts\Suspend-PzClient.ps1 B` (A flickers on B when it resumes). A sends `/s hi`, then presses the Shout key. B sees both bubbles over A, in A's name colour. Markup: A says `*red*hot *axe* *waves*`: red text, an axe icon, `*waves*` as text. | |
 | 26 | **With Chat Bubble Fix.** `Mods=ChatBubbleFix;FungalRPChat`, server restarted, both clients rejoined. Same steps as 25. B sees one bubble per message, in A's name colour, and B's `console.txt` has no `[ChatBubbleFix] redrawing` line. | |
+| 27 | **Server commands.** Admin A: `/invisible` toggles invisibility, `/help` lists the server commands, and Alt + Up brings `/help` back. `/foo`: the server's unknown-command reply. `/s hi` from the same entry still goes out as RP say. | |
+| 28 | **Clear and prefixes.** B: gear > Clear in the main tab: the tab empties, and new RP and `/all` messages show up in it. Gear > timestamp and tag toggles: `/all` lines gain and lose them; earlier RP lines are all still there, and lines Focus Mode hides stay hidden. | |
+| 29 | **Vanilla messages and tabs.** Options > Mods: "/all in the OOC tab" on. B in the OOC tab, A sends `/all hi`: it shows in OOC, and the main tab doesn't blink. B in the main tab: the OOC tab blinks. B scrolls the main tab up, A sends `/pm tester2 hi` twice: B's view stays put; at the bottom it follows. B mutes A, A sends `/all hi`: B sees nothing in either tab. B's `console.txt` has no `[FungalRPChat] addLineInChat:` or `onCommandEntered:` lines. | |
 
 ## Results
 

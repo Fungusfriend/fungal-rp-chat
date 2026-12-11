@@ -303,7 +303,7 @@ function ChatLog.addRelayed(args)
     return e, vis
 end
 
--- A vanilla chat message (OnAddMessage). /all goes to the OOC tab when that option is on.
+-- A vanilla chat message (OnAddMessage). /all goes to the OOC tab when that option is on. Returns the tab it went to.
 function ChatLog.addVanilla(message, tabID)
     local chatObj = message:getChat()
     local chatType = chatObj and tostring(chatObj:getType()) or nil
@@ -315,6 +315,7 @@ function ChatLog.addVanilla(message, tabID)
                   chatType = chatType })
     ChatLog.blink(tabID)
     ChatLog.render(tabID)
+    return tabID
 end
 
 -- A notice from the mod, in the tab the player is looking at.

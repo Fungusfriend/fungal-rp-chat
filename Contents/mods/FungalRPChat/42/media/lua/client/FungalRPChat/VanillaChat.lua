@@ -42,12 +42,6 @@ function VanillaChat.stripNewlines(command, allowsEmptyLines)
     return (string.gsub(command or "", "[\n\r]", " "))
 end
 
--- A slash command that isn't chat goes to the server as a command.
-function VanillaChat.sendServerCommand(chat, command)
-    SendCommandToServer(command)
-    chat:logChatCommand(command)
-end
-
 -- The end of every handled entry.
 function VanillaChat.finishSend(chat)
     doKeyPress(false)
@@ -77,24 +71,6 @@ function VanillaChat.completeUsername(text)
 end
 
 -- addLineInChat ------------------------------------------------------------------------------------------------------
-
--- A muted author's message is blanked. True when the message was muted.
-function VanillaChat.muteIfIgnored(chat, message)
-    local author = message:getAuthor()
-    if author and chat.mutedUsers[author] then
-        message:setText("* * *")
-        return true
-    end
-    return false
-end
-
--- Before the first tab is shown, messages go to the default tab.
-function VanillaChat.ensureActiveTab(chat)
-    if not chat.chatText then
-        chat.chatText = chat.defaultTab
-        chat:onActivateView()
-    end
-end
 
 -- A tab that isn't the one shown blinks until it's opened.
 function VanillaChat.blink(panel, tab)
