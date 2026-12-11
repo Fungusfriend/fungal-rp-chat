@@ -28,7 +28,8 @@ text, so an emoji or added word would break links to the entry.
 - **Date:** 2026-12-08
 - **Decision:** The mod implements every feature in Fungusfriend's spec, including Focus Mode, Focal Speaker, typing
   indicators, custom shouts and hover highlighting.
-- **Reason:** Not recorded.
+- **Reason:** Specs are pulled from a combination of gameplay experience, features from other mods, and various other
+  forms of inspiration. They form the basis for a full-featured RP chat mod.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend
 
@@ -36,7 +37,8 @@ text, so an emoji or added word would break links to the entry.
 
 - **Date:** 2026-12-08
 - **Decision:** `/w` is the roleplay whisper. Private messages move to `/pm`.
-- **Reason:** Not recorded.
+- **Reason:** `/w` is standard across many RP mods, so it's what most people are used to. People rarely use `/pm` in
+  roleplay.
 - **Rejected:** Keeping `/w` for private messages, as in vanilla.
 - **By:** Fungusfriend, answering Claude's question
 
@@ -44,7 +46,7 @@ text, so an emoji or added word would break links to the entry.
 
 - **Date:** 2026-12-08
 - **Decision:** The moodle bonus covers both mood and needs moodles, each with its own toggle.
-- **Reason:** Not recorded.
+- **Reason:** Server owners may want to control how realistic the moodle bonus is.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend, answering Claude's question
 
@@ -52,7 +54,7 @@ text, so an emoji or added word would break links to the entry.
 
 - **Date:** 2026-12-08
 - **Decision:** The notification cue is the sender's voice, played from the sender's position.
-- **Reason:** Not recorded.
+- **Reason:** This makes for a realistic, immersive notification cue that also hints at where the voice came from.
 - **Rejected:** The options Claude offered; Fungusfriend wrote this one.
 - **By:** Fungusfriend
 
@@ -60,7 +62,7 @@ text, so an emoji or added word would break links to the entry.
 
 - **Date:** 2026-12-08
 - **Decision:** A custom name sticks to one character.
-- **Reason:** Not recorded.
+- **Reason:** On roleplay servers, a player won't use the same name for multiple characters.
 - **Rejected:** None recorded.
 - **By:** Fungusfriend, answering Claude's question
 
@@ -77,7 +79,7 @@ text, so an emoji or added word would break links to the entry.
 
 - **Date:** 2026-12-08
 - **Decision:** The profanity filter isn't applied.
-- **Reason:** Not recorded.
+- **Reason:** Not needed or wanted.
 - **Rejected:** None recorded.
 - **By:** Claude, not explicitly approved
 
@@ -85,7 +87,7 @@ text, so an emoji or added word would break links to the entry.
 
 - **Date:** 2026-12-08
 - **Decision:** Default ranges: Say 20, Low 8, Whisper 2, Yell 60.
-- **Reason:** Not recorded.
+- **Reason:** These ranges are generally believable and well-suited for roleplay.
 - **Rejected:** None recorded.
 - **By:** Claude, not explicitly approved
 
@@ -93,7 +95,7 @@ text, so an emoji or added word would break links to the entry.
 
 - **Date:** 2026-12-08
 - **Decision:** The server validates everything it receives from clients.
-- **Reason:** Not recorded.
+- **Reason:** Best practice for consistency and fairness.
 - **Rejected:** None recorded.
 - **By:** Claude, not explicitly approved
 
