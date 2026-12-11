@@ -1,5 +1,8 @@
 # Fungal RP Chat
 
+> [!CAUTION]
+> Work in progress: this mod has not been fully tested yet. Expect bugs.
+
 Project Zomboid (Build 42) roleplay chat for multiplayer. Server and client: everyone on the server needs it.
 Requires [Chat Bubble Fix](https://github.com/Fungusfriend/chat-bubble-fix) (`ChatBubbleFix`).
 
