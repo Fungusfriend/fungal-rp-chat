@@ -5,11 +5,15 @@
 -- functions createChat and createChildren hand to events and the text entry are already these ones.
 --
 --   onCommandEntered  RP streams go to the server relay; vanilla streams to the game's chat; mod commands here.
+--                     Other slash commands go to the function this replaced (vanilla's, or another mod's wrapper).
 --   focus / unfocus   keep an unsent message (draft) when the chat loses focus, and put it back on focus.
 --   onPressUp / Down  history only while the history key (Options > Mods, default Left Alt) is held; the message being
 --                     typed comes back when you go past the newest history entry.
 --   onSwitchStream    Tab cycles the channel prefix and keeps the message.
---   addLineInChat     vanilla messages go into ChatLog; say/shout bubbles are redrawn in the name colour.
+--   addLineInChat     runs the function it wraps, then vanilla messages go into ChatLog; say/shout bubbles are
+--                     redrawn in the name colour.
+--   updateChatPrefixSettings / onContextClear
+--                     run the functions they wrap, then redraw or clear ChatLog's tab.
 --   onTabAdded        adds the OOC tab after the main tab.
 --   createChildren    adds the Focus, sound and guide buttons to the title bar.
 -- Steps of the replaced functions that must stay as vanilla wrote them are in VanillaChat.lua (not GPL; see its
@@ -91,9 +95,33 @@ end
 
 local finishSend = VanillaChat.finishSend
 
+-- An error in a function this file wraps comes from vanilla or from another mod's wrapper, not from this mod: say so,
+-- so the line isn't read as a Fungal RP Chat bug.
+function Hooks.logWrappedError(name, err)
+    FRPC.info("%s: error in the function Fungal RP Chat wraps (vanilla's or another mod's): %s", name, tostring(err))
+end
+
+-- Vanilla's onCommandEntered, or another mod's wrapper of it if that mod's file loaded first.
+local vanillaCommandEntered = ISChat.onCommandEntered
+
+-- A slash command that isn't chat or a mod command, such as /invisible or another mod's command, goes to the function
+-- this one replaced, with the entry untouched (unfocus empties it). Vanilla sends it to the server and logs it.
+function Hooks.passOnCommand(chat)
+    Hooks.draft = nil
+    sending = true
+    local ok, err = pcall(vanillaCommandEntered, chat)
+    sending = false
+    if not ok then Hooks.logWrappedError("onCommandEntered", err) end
+end
+
 function ISChat:onCommandEntered()
     local chat = ISChat.instance
-    local command = chat.textEntry:getText()
+    local command = VanillaChat.stripNewlines(chat.textEntry:getText(), hasCap("EmptyLinesInChat"))
+    local stream, body, prefix, modCommand = Text.parseCommand(command)
+    if prefix == nil and not modCommand then
+        Hooks.passOnCommand(chat)
+        return
+    end
 
     local ignoresSlowMode = hasCap("IgnoreChatSlowMode")
     if VanillaChat.slowModeBlocks(chat, ignoresSlowMode) then return end
@@ -103,19 +131,11 @@ function ISChat:onCommandEntered()
     chat:unfocus()
     sending = false
 
-    command = VanillaChat.stripNewlines(command, hasCap("EmptyLinesInChat"))
     if command == nil or Text.trim(command) == "" then return end
 
-    local stream, body, prefix, modCommand = Text.parseCommand(command)
     if modCommand then
         chat:logChatCommand(command)
         Hooks.runModCommand(modCommand, body)
-        finishSend(chat)
-        return
-    end
-    if prefix == nil then
-        -- Not chat: a server command such as /invisible.
-        VanillaChat.sendServerCommand(chat, command)
         finishSend(chat)
         return
     end
@@ -233,26 +253,51 @@ end
 
 -- Messages from vanilla chat -------------------------------------------------------------------------------------
 
+local function blinkIndex(chat, tabID)
+    local tab = ChatLog.findTab(tabID)
+    local blinking = chat.panel and chat.panel.blinkTabs
+    if tab == nil or blinking == nil then return nil end
+    for i, title in ipairs(blinking) do
+        if title == tab.tabTitle then return i end
+    end
+    return nil
+end
+
+-- Vanilla's addLineInChat, or another mod's wrapper of it if that mod's file loaded first. It runs first: vanilla
+-- blanks a muted author's message, shows the default tab if none is shown yet, blinks the message's tab and adds the
+-- line to the tab's text, which ChatLog.render then replaces with its own.
+local vanillaAddLine = ISChat.addLineInChat
 ISChat.addLineInChat = function(message, tabID)
     local chat = ISChat.instance
     if chat == nil then return end
-    if VanillaChat.muteIfIgnored(chat, message) then
-        if FRPC.Bubbles then FRPC.Bubbles.redrawVanilla(message) end
-        return
-    end
-    VanillaChat.ensureActiveTab(chat)
+    local wasBlinking = blinkIndex(chat, tabID) ~= nil
+    local ok, err = pcall(vanillaAddLine, message, tabID)
+    if not ok then Hooks.logWrappedError("addLineInChat", err) end
+
     if FRPC.Bubbles then FRPC.Bubbles.redrawVanilla(message) end
-    ChatLog.addVanilla(message, tabID)
+    local author = message:getAuthor()
+    if author and chat:isMuted(author) then return end
+    local shownIn = ChatLog.addVanilla(message, tabID)
+    -- /all moved to the OOC tab: the tab vanilla blinked doesn't show the message.
+    if shownIn ~= tabID and not wasBlinking then
+        local i = blinkIndex(chat, tabID)
+        if i then table.remove(chat.panel.blinkTabs, i) end
+    end
     if FRPC.Notify then FRPC.Notify.onVanilla(message) end
 end
 
+-- Vanilla saves the settings and rebuilds its tab text; ChatLog then redraws from its entries.
+local vanillaPrefixSettings = ISChat.updateChatPrefixSettings
 function ISChat:updateChatPrefixSettings()
-    updateChatSettings(self.chatFont, self.showTimestamp, self.showTitle)
+    vanillaPrefixSettings(self)
     ChatLog.refreshPrefixes()
 end
 
+local vanillaContextClear = ISChat.onContextClear
 function ISChat:onContextClear()
-    if self.chatText then ChatLog.clearTab(self.chatText.tabID) end
+    if self.chatText == nil then return end
+    vanillaContextClear(self)
+    ChatLog.clearTab(self.chatText.tabID)
 end
 
 -- Tabs -----------------------------------------------------------------------------------------------------------
@@ -289,7 +334,7 @@ function ISChat:onActivateView()
         focusOnTab = function() end
         local ok, err = pcall(vanillaActivateView, self)
         focusOnTab = realFocus
-        if not ok then FRPC.info("onActivateView: %s", tostring(err)) end
+        if not ok then Hooks.logWrappedError("onActivateView", err) end
         return
     end
     vanillaActivateView(self)
@@ -369,7 +414,7 @@ function ISChat:onGearButtonClick()
     end
     local ok, err = pcall(vanillaGear, self)
     ISContextMenu.get = realGet
-    if not ok then FRPC.info("gear menu: %s", tostring(err)) end
+    if not ok then Hooks.logWrappedError("onGearButtonClick", err) end
     if context == nil then return end
     local Focus = FRPC.Focus
     local opt = context:addOption(getText("UI_FRPC_Menu_Focus"), nil, function() Focus.toggle() end)

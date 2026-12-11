@@ -145,3 +145,21 @@ text, so an emoji or added word would break links to the entry.
 - **Rejected:** Keeping the dependency. Keeping a soft off switch in this mod (`ChatBubbleFix.enabled = false` without
   the dependency), which Claude offered.
 - **By:** Fungusfriend
+
+### Wrap ISChat functions unless vanilla's behaviour is what changes
+
+- **Date:** 2026-12-11
+- **Decision:** `addLineInChat`, `updateChatPrefixSettings` and `onContextClear` call the function they replace
+  (vanilla's, or another mod's wrapper whose file loaded first) before the mod's own steps. `onCommandEntered` hands
+  slash commands that are neither chat nor mod commands to the function it replaced, before `unfocus` empties the
+  entry. `onSwitchStream` and the rest of `onCommandEntered` stay replaced, because vanilla's behaviour there is what
+  the mod changes. Of the five functions in [Vanilla chat steps in VanillaChat.lua](#vanilla-chat-steps-in-vanillachatlua),
+  only those two are still replaced. New ISChat hooks follow the same rule.
+- **Reason:** A full replacement silently drops other mods' wrappers that loaded earlier, such as custom slash
+  commands, chat filters and loggers. Found in an audit of the five replacements against vanilla `ISChat.lua` (build
+  26486631). Accepted cost: vanilla lays out each vanilla message once more before `ChatLog.render` replaces it, and
+  keeps every message in `chatMessages`, as it does without the mod.
+- **Rejected:** Handing vanilla channels (faction, safehouse, `/all`, `/pm`, admin) to vanilla's `onCommandEntered`:
+  its tab check counts tabs by position, which the OOC tab shifts; the grammar fix and the faction/safehouse local
+  copy would be lost; and vanilla's `/w` is a private message, not RP whisper. Keeping all five replacements.
+- **By:** Claude, accepted by Fungusfriend

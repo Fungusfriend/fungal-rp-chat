@@ -42,10 +42,12 @@ Project Zomboid (Build 42) roleplay chat for multiplayer. Server and client: eve
 
 ### Vanilla code replaced or wrapped
 
-- `ISChat`: `onCommandEntered`, `focus`, `unfocus`, `onPressUp`, `onPressDown`, `onSwitchStream`, `addLineInChat`,
+- `ISChat`, replaced: `onCommandEntered` (slash commands that are neither chat nor the mod's own still go to the
+  function it replaced) and `onSwitchStream`. Wrapped, calling the function they replace (vanilla's, or another mod's
+  wrapper): `focus`, `unfocus`, `onPressUp` and `onPressDown` (only while the history key is held), `addLineInChat`,
   `updateChatPrefixSettings`, `onContextClear`, `createTab`, `onTabAdded`, `onActivateView`, `initChat`,
   `createChildren`, `makeFade`, `onGearButtonClick`. Other chat mods that replace these will conflict. The steps of
-  these that must match vanilla are in `VanillaChat.lua` (see License).
+  the replaced ones that must match vanilla are in `VanillaChat.lua` (see License).
 - `IsoGameCharacter.Callout` (via `__classmetatables`), for custom shouts. `Callout.lua` ports vanilla's Callout
   with the line swapped (see License).
 - Vanilla say/shout bubbles are cancelled in `OnAddMessage` (`setOverHeadSpeech(false)`) and redrawn in the name
@@ -78,7 +80,8 @@ Text colours: `Zomboid\Lua\FungalRPChat.ini`.
 
 ## Development
 
-- Offline tests: `.\tests\run-tests.ps1` (LuaJIT, stubbed game API): parsing, grammar, colours, hearing rules, bonus.
+- Offline tests: `.\tests\run-tests.ps1` (LuaJIT, stubbed game API): parsing, grammar, colours, hearing rules, bonus,
+  chat window hooks.
 - In-game cases: `TESTING.md`.
 - Icons: `.\tools\Make-Icons.ps1` regenerates `media\ui\FungalRPChat\Icon_*.png`.
 - Deploy to the dev profiles with [pz-tools](https://github.com/Fungusfriend/pz-tools)' `Deploy-PzMods.ps1`:
