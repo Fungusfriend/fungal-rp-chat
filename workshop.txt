@@ -2,8 +2,6 @@ version=1
 title=Fungal RP Chat
 description=Roleplay chat for multiplayer servers: talking ranges, /me actions, custom chat names and colours, an OOC tab, and tools to keep busy servers readable, such as Focus Mode and typing indicators.
 description=
-description=Requires [url=https://steamcommunity.com/sharedfiles/filedetails/?id=TODO]Chat Bubble Fix[/url].
-description=
 description=[img]TODO: chat window with RP messages, coloured names and an OOC tab[/img]
 description=
 description=[h2]Features[/h2]
@@ -42,7 +40,8 @@ description=
 description=[h2]Compatibility[/h2]
 description=[list]
 description=[*]Build 42.
-description=[*]Server and client: everyone on the server needs it, with Chat Bubble Fix.
+description=[*]Server and client: everyone on the server needs it.
+description=[*]Works with or without Chat Bubble Fix: this mod draws every bubble itself, so it doesn't lose them when another player lags out of view.
 description=[*]Replaces much of the vanilla chat window's behaviour (sending, history, tabs, message list) and the Shout key's line. Other mods that change the chat window will likely conflict.
 description=[*]Adding it to an existing server is untested. Removing it leaves only its saved names and colours behind, which do nothing without the mod.
 description=[/list]
@@ -60,7 +59,7 @@ description=[/list]
 description=
 description=[h2]Source[/h2]
 description=Source code, bug reports and details of how it works: [url=https://github.com/Fungusfriend/fungal-rp-chat]GitHub[/url]
-description=License: GPL-3.0-or-later, except Callout.lua and VanillaChat.lua, which are ported from the game's own code and stay The Indie Stone's.
+description=License: GPL-3.0-or-later, except BubbleText.lua, Callout.lua and VanillaChat.lua, which are ported from the game's own code and stay The Indie Stone's.
 description=
 description=[h2]AI disclosure[/h2]
 description=Generated with Claude Opus 5.5. Validated by thorough in-game testing and code review. I'm a seasoned software developer, so I understand good coding practices and security considerations. I generally leave the writing tasks to the AI, as it is faster and more thorough, but I review all generated code and documentation.

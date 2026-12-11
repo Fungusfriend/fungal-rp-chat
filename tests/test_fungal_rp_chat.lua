@@ -33,14 +33,33 @@ PZAPI = { ModOptions = {
     save = function() end,
 } }
 package.preload["PZAPI/ModOptions"] = function() return PZAPI.ModOptions end
+-- For BubbleText: two named colours, three item scripts (one without a texture).
+local colorTable = { red = {255, 0, 0}, blue = {0, 0, 255} }
+local function mkColor(t)
+    return { getRed = function() return t[1] end, getGreen = function() return t[2] end,
+             getBlue = function() return t[3] end }
+end
+Colors = {
+    ColorExists = function(s) return colorTable[string.lower(s)] ~= nil end,
+    GetColorByName = function(s) return mkColor(colorTable[string.lower(s)]) end,
+}
+local function list(t) return { size = function() return #t end, get = function(_, i) return t[i + 1] end } end
+local function item(icon) return { getIcon = function() return icon end } end
+getScriptManager = function()
+    return { getAllItems = function() return list({ item("Axe"), item("Item_Hammer"), item("NoTex") }) end }
+end
+getTexture = function(n) if n == "Item_NoTex" then return nil end return {} end
+UIFont = { Dialogue = "Dialogue", Medium = "Medium" }
 
 -- Load ---------------------------------------------------------------------
 require "FungalRPChat/Core"
 require "FungalRPChat/Text"
 require "FungalRPChat/Rules"
 require "FungalRPChat/Options"
+require "FungalRPChat/BubbleText"
 local FRPC = FungalRPChat
 local T, R, O = FRPC.Text, FRPC.Rules, FRPC.Options
+local BT = FRPC.BubbleText
 
 local fails = 0
 local function eq(name, got, want)
@@ -194,6 +213,28 @@ eq("no name", R.nameStillValid(nil, "a|b", 2), false)
 local lines = O.splitLines(" Over here! ; Anyone out there?;;|Help ")
 eq("shout lines", table.concat(lines, "/"), "Over here!/Anyone out there?/Help")
 eq("shout lines empty", #O.splitLines(""), 0)
+
+-- Bubble markup (BubbleText): expected values traced by hand from the Java bytecode ------------------------------
+eq("bubble plain", BT.parseForBubble("hello there"), "hello there")
+eq("bubble nil", BT.parseForBubble(nil), "")
+eq("bubble br and cdt stripped", BT.parseForBubble("a[br/]b[cdt=c"), "abc")
+eq("bubble named color", BT.parseForBubble("*red*hot"), "[col=255,0,0]hot")
+eq("bubble color switch", BT.parseForBubble("*red*a*blue*b"), "[col=255,0,0]a[/][col=0,0,255]b")
+eq("bubble rgb color", BT.parseForBubble("*10,20,30*x"), "[col=10,20,30]x")
+eq("bubble rgb out of range", BT.parseForBubble("*10,20,300*x"), "*10,20,300*x")
+eq("bubble rgb trailing empty", BT.parseForBubble("*1,2,*x"), "*1,2,*x")
+eq("bubble icon", BT.parseForBubble("an *axe* here"), "an [img=Item_Axe] here")
+eq("bubble icon with Item_ prefix in script", BT.parseForBubble("*hammer*"), "[img=Item_Hammer]")
+eq("bubble icon closes color", BT.parseForBubble("*red*a*axe*b"), "[col=255,0,0]a[/][img=Item_Axe]b")
+eq("bubble missing texture is text", BT.parseForBubble("*notex*"), "*notex*")
+eq("bubble music", BT.parseForBubble("*MUSIC*"), "[img=music]")
+eq("bubble emote asterisks kept", BT.parseForBubble("*waves* hi"), "*waves* hi")
+eq("bubble unclosed", BT.parseForBubble("hi *there"), "hi *there")
+eq("bubble lone star at end", BT.parseForBubble("hi*"), "hi*")
+eq("bubble open color closed only at unclosed end", BT.parseForBubble("*red*a*b"), "[col=255,0,0]a*b[/]")
+eq("bubble open color not closed when balanced", BT.parseForBubble("*red*a"), "[col=255,0,0]a")
+eq("bubble image cap 10", BT.parseForBubble(string.rep("*axe*", 11)), string.rep("[img=Item_Axe]", 10) .. "*axe*")
+eq("bubble font ascii", BT.selectFont("hello"), "Dialogue")
 
 print(fails == 0 and "ALL PASS" or (fails .. " FAILED"))
 os.exit(fails == 0 and 0 or 1)

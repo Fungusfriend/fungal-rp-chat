@@ -1,9 +1,11 @@
 # Fungal RP Chat
 
 ## Scope
-- Multiplayer roleplay chat. Server and client. Requires `ChatBubbleFix` and draws every bubble through
-  `ChatBubbleFix.Bubbles.show`; bubble fixes belong in that repo, RP features here. If vanilla fixes the stale
-  bubbles, Chat Bubble Fix is retired, and this mod drops the dependency first (`DECISIONS.md`).
+- Multiplayer roleplay chat. Server and client. Doesn't require Chat Bubble Fix or any other mod, and doesn't
+  reach into it (`DECISIONS.md`). Every bubble goes through `Bubbles.draw`, which looks the player up by username
+  each time, so vanilla's stale-player bug can't lose them. Vanilla say/shout bubbles are cancelled
+  (`setOverHeadSpeech(false)`) and redrawn; Chat Bubble Fix skips cancelled bubbles, so both can run.
+- `BubbleText.lua` is a copy of Chat Bubble Fix's `Text.lua` (the bubble markup port). A fix to one goes in both.
 - RP channels go through the mod's relay (`Net.lua` client, `Server.lua` server), never vanilla chat. Vanilla channels
   (faction, safehouse, /all, /pm, admin) stay on vanilla chat.
 
@@ -19,11 +21,13 @@
 - ISRichTextPanel trims run edges: use `Text.padRun` for coloured runs, `Text.escapeRich` for user text.
 - Server trusts nothing from clients: stream ids, lengths, colours and names are validated in `Server.lua`.
 - Translation keys: `IGUI_FRPC_*` (IG_UI.json), `UI_FRPC_*` (UI.json), `ContextMenu_FRPC_*`, `Sandbox_FungalRPChat_*`.
-- License: GPL-3.0-or-later, except `Callout.lua` and `VanillaChat.lua` (ported game code, The Indie Stone's; see
+- License: GPL-3.0-or-later, except `BubbleText.lua`, `Callout.lua` and `VanillaChat.lua` (ported game code, The Indie Stone's; see
   README License). New code ported from the game (Java or vanilla Lua) goes in one of those or another file headed the
   same way, never in a GPL file. A replaced vanilla function keeps its vanilla steps in `VanillaChat.lua`.
 - Java names used from Lua were checked against the build 26486631 bytecode dump. Re-check after a game update,
-  especially `IsoGameCharacter.Callout` (ported in `Callout.lua`).
+  especially `IsoGameCharacter.Callout` (ported in `Callout.lua`), `ChatUtility.parseStringForChatBubble` and
+  `RangeBasedChat.selectFont` (ported in `BubbleText.lua`) and `SayChat` / `ShoutChat.getDefaultSettings`
+  (`Bubbles.FORMATS`).
 
 ## Testing
 - `tests/run-tests.ps1` runs the offline tests (LuaJIT with stubs).
