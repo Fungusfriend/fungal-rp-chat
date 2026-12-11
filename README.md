@@ -4,7 +4,6 @@
 > Work in progress: this mod has not been fully tested yet. Expect bugs.
 
 Project Zomboid (Build 42) roleplay chat for multiplayer. Server and client: everyone on the server needs it.
-Requires [Chat Bubble Fix](https://github.com/Fungusfriend/chat-bubble-fix) (`ChatBubbleFix`).
 
 ## Features
 
@@ -50,7 +49,10 @@ Requires [Chat Bubble Fix](https://github.com/Fungusfriend/chat-bubble-fix) (`Ch
 - `IsoGameCharacter.Callout` (via `__classmetatables`), for custom shouts. `Callout.lua` ports vanilla's Callout
   with the line swapped (see License).
 - Vanilla say/shout bubbles are cancelled in `OnAddMessage` (`setOverHeadSpeech(false)`) and redrawn in the name
-  colour, so Chat Bubble Fix's own repair is turned off (`ChatBubbleFix.enabled = false`).
+  colour. Every bubble is drawn on the player object the client has now (looked up by username), so vanilla's stale
+  bubbles after a remote player times out don't affect them. The mod doesn't need
+  [Chat Bubble Fix](https://github.com/Fungusfriend/chat-bubble-fix), and works alongside it: its repair skips the
+  bubbles this mod cancels.
 
 ## Options
 
@@ -80,7 +82,7 @@ Text colours: `Zomboid\Lua\FungalRPChat.ini`.
 - In-game cases: `TESTING.md`.
 - Icons: `.\tools\Make-Icons.ps1` regenerates `media\ui\FungalRPChat\Icon_*.png`.
 - Deploy to the dev profiles with [pz-tools](https://github.com/Fungusfriend/pz-tools)' `Deploy-PzMods.ps1`:
-  `Deploy-PzMods.ps1 fungal-rp-chat` (with `chat-bubble-fix`).
+  `Deploy-PzMods.ps1 fungal-rp-chat`.
 
 ## Contributing
 
@@ -94,8 +96,10 @@ see [LICENSE](LICENSE). A copy ships with the mod in `Contents/mods/FungalRPChat
 
 ### Exception: code ported from the game
 
-Two files port code from Project Zomboid, which belongs to The Indie Stone:
+Three files port code from Project Zomboid, which belongs to The Indie Stone:
 
+- `BubbleText.lua`: Java `ChatUtility.parseStringForChatBubble` and `RangeBasedChat.selectFont` (the same port as
+  Chat Bubble Fix's `Text.lua`).
 - `Callout.lua`: Java `IsoGameCharacter.Callout`.
 - `VanillaChat.lua`: steps of vanilla Lua `ISChat` functions that the mod replaces (`onCommandEntered`,
   `onSwitchStream`, `addLineInChat`).
@@ -103,5 +107,5 @@ Two files port code from Project Zomboid, which belongs to The Indie Stone:
 These files are not licensed under the GPL; their headers say so.
 
 Additional permission under GNU GPL version 3 section 7: If you modify this mod, or any covered work, by combining it
-with `Callout.lua` or `VanillaChat.lua` (or a modified version of them), containing parts covered by the terms of
+with `BubbleText.lua`, `Callout.lua` or `VanillaChat.lua` (or a modified version of them), containing parts covered by the terms of
 Project Zomboid's licence, the licensors of this mod grant you additional permission to convey the resulting work.

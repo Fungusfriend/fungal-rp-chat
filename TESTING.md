@@ -16,10 +16,10 @@ stubbed out. Chat window, bubbles, UI and networking need the in-game cases.
 
 ## Setup
 
-- Deploy both mods with pz-tools' [`Deploy-PzMods.ps1`](https://github.com/Fungusfriend/pz-tools/blob/main/scripts/Deploy-PzMods.ps1):
-  `Deploy-PzMods.ps1 chat-bubble-fix -NoSteam` and `Deploy-PzMods.ps1 fungal-rp-chat -NoSteam`, then restart whatever
-  was running.
-- Server `servertest.ini`: `Mods=ChatBubbleFix;FungalRPChat`.
+- Deploy with pz-tools' [`Deploy-PzMods.ps1`](https://github.com/Fungusfriend/pz-tools/blob/main/scripts/Deploy-PzMods.ps1):
+  `Deploy-PzMods.ps1 fungal-rp-chat -NoSteam`, then restart whatever was running. Case 26 also needs
+  `Deploy-PzMods.ps1 chat-bubble-fix -NoSteam`.
+- Server `servertest.ini`: `Mods=FungalRPChat` (case 26: `Mods=ChatBubbleFix;FungalRPChat`).
 - A (`admin`) and B (`tester2`, not admin, no `-debug`). Put both characters next to each other unless a case says
   otherwise. Sandbox defaults unless stated (restart the server after changing sandbox options).
 - Watch both clients' `console.txt` for `FungalRPChat`, `ERROR` and `tried to call nil`.
@@ -52,6 +52,8 @@ stubbed out. Chat window, bubbles, UI and networking need the in-game cases.
 | 22 | **Guide.** `?` button and `/rphelp`: both pages render, ranges match the sandbox. | |
 | 23 | **Server log.** `Zomboid\Logs\*FungalRPChat.txt` on the server has one line per RP message. | |
 | 24 | **No errors.** Search both clients' and the server's `console.txt` for `FungalRPChat`, `ERROR` and `tried to call nil`. | |
+| 25 | **Bubbles after a timeout, without Chat Bubble Fix.** `Mods=FungalRPChat`. A says something next to B. Time A out on B's client: freeze B for 7 s with pz-tools' `.\scripts\Suspend-PzClient.ps1 B` (A flickers on B when it resumes). A sends `/s hi`, then presses the Shout key. B sees both bubbles over A, in A's name colour. Markup: A says `*red*hot *axe* *waves*`: red text, an axe icon, `*waves*` as text. | |
+| 26 | **With Chat Bubble Fix.** `Mods=ChatBubbleFix;FungalRPChat`, server restarted, both clients rejoined. Same steps as 25. B sees one bubble per message, in A's name colour, and B's `console.txt` has no `[ChatBubbleFix] redrawing` line. | |
 
 ## Results
 

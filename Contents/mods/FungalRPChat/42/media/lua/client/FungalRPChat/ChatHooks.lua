@@ -17,7 +17,6 @@
 
 require "Chat/ISChat"
 require "ISUI/ISContextMenu"
-require "ChatBubbleFix/Core"
 require "FungalRPChat/Core"
 require "FungalRPChat/Text"
 require "FungalRPChat/Options"
@@ -386,8 +385,5 @@ function ISChat:onGearButtonClick()
     context:addOption(getText("UI_FRPC_Menu_Settings"), nil, function() FRPC.SettingsWindow.open() end)
     context:addOption(getText("UI_FRPC_Menu_Guide"), nil, function() FRPC.TutorialWindow.open() end)
 end
-
--- Vanilla bubbles would otherwise be drawn twice: ChatBubbleFix's repair plus this mod's redraw (Bubbles.lua).
-if ChatBubbleFix then ChatBubbleFix.enabled = false end
 
 return Hooks

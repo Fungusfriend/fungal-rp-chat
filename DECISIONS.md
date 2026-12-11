@@ -121,12 +121,27 @@ text, so an emoji or added word would break links to the entry.
 - **Rejected:** Keeping those steps in `ChatHooks.lua` and `ChatLog.lua`, which are GPL.
 - **By:** Fungusfriend
 
-### Drop the Chat Bubble Fix dependency if vanilla fixes the bubbles
+### ~~Drop the Chat Bubble Fix dependency if vanilla fixes the bubbles~~
 
+- **Status:** ❌ Superseded 2026-12-11 by [No dependency on Chat Bubble Fix](#no-dependency-on-chat-bubble-fix).
 - **Date:** 2026-12-09
 - **Decision:** If and when The Indie Stone fixes the stale say and shout bubbles, this mod is updated to stop
   requiring Chat Bubble Fix, which is then retired.
 - **Reason:** Chat Bubble Fix is to be retired once vanilla fixes the bug (its `DECISIONS.md`), and this mod draws
   every bubble through it.
 - **Rejected:** None recorded.
+- **By:** Fungusfriend
+
+### No dependency on Chat Bubble Fix
+
+- **Date:** 2026-12-11
+- **Decision:** The mod no longer requires Chat Bubble Fix and doesn't touch it (it used to turn its repair off with
+  `ChatBubbleFix.enabled = false`). It draws its bubbles itself (`Bubbles.draw`), and `BubbleText.lua` is a copy of
+  Chat Bubble Fix's bubble markup port. When both mods run, Chat Bubble Fix skips the vanilla bubbles this mod
+  cancels, so neither needs to know about the other.
+- **Reason:** Keep the mods independent. Chat Bubble Fix should work with other chat mods, which is harder to claim
+  if this mod has to turn it off. Fungusfriend may also move Chat Bubble Fix into Reishi Balm, which is simpler with
+  nothing depending on it.
+- **Rejected:** Keeping the dependency. Keeping a soft off switch in this mod (`ChatBubbleFix.enabled = false` without
+  the dependency), which Claude offered.
 - **By:** Fungusfriend
