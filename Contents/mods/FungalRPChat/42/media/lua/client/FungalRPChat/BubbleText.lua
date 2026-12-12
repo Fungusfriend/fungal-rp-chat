@@ -12,7 +12,7 @@
 -- Lua port of zombie.chat.ChatUtility.parseStringForChatBubble (build 42), which isn't exposed to Lua.
 -- It turns chat text into the markup a speech bubble draws:
 --   *red*text      -> [col=255,0,0]text[/]   (named colour or *r,g,b*)
---   *axe*          -> [img=Item_Axe]          (item icon, at most 10 per message)
+--   *axe*          -> [img=Axe]               (item icon, at most 10 per message)
 --   [br/] and [cdt= are removed.
 -- Quirks of the Java version are kept on purpose, so a redrawn bubble matches the one vanilla draws.
 
@@ -69,8 +69,10 @@ local function getColorString(input)
 end
 
 -- Vanilla's icon table (Texture.collectAllIcons) maps lower-case names to every loaded "Item_*" and
--- "media/ui/Container_*" texture. Lua can't list textures, so this rebuilds the item part from item
--- scripts. Container icons aren't covered: "*name*" for one of those stays as text.
+-- "media/ui/Container_*" texture, stored without that prefix: "*axe*" becomes [img=Axe], and
+-- TextDrawObject adds "Item_" (or "media/ui/Container_") back when it loads the texture. Lua can't list
+-- textures, so this rebuilds the item part from item scripts. Container icons aren't covered: "*name*" for
+-- one of those stays as text.
 local iconMap = nil
 
 local function buildIconMap()
@@ -82,9 +84,8 @@ local function buildIconMap()
             icon = icon:gsub("^Item_", "")
             local key = string.lower(icon)
             if iconMap[key] == nil then
-                local texName = "Item_" .. icon
-                if getTexture(texName) then
-                    iconMap[key] = texName
+                if getTexture("Item_" .. icon) then
+                    iconMap[key] = icon
                 else
                     iconMap[key] = false
                 end
