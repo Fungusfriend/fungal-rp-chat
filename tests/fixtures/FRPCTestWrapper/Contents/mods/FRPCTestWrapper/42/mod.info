@@ -1,0 +1,4 @@
+name=FRPC Test Wrapper (test only)
+id=FRPCTestWrapper
+description=Test only, never upload: a chat wrapper with a bug on purpose, for case 30 in Fungal RP Chat's TESTING.md.
+versionMin=42.0.0

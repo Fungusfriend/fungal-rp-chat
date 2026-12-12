@@ -134,6 +134,10 @@ package.preload["FungalRPChat/ChatLog"] = function()
 end
 
 -- Load ---------------------------------------------------------------------
+-- The buggy wrapper mod of TESTING.md case 30 loads first, as with Mods=FRPCTestWrapper;FungalRPChat. It passes
+-- everything through except "frpcboom", so the other tests don't see it.
+local testsDir = string.match(arg[0], "^(.*)[/\\]") or "."
+dofile(testsDir .. "/fixtures/FRPCTestWrapper/Contents/mods/FRPCTestWrapper/42/media/lua/client/FRPCTestWrapper.lua")
 require "FungalRPChat/Core"
 require "FungalRPChat/ChatHooks"
 local FRPC = FungalRPChat
@@ -299,6 +303,19 @@ eq("gear menu: error logged as not this mod's",
     findPrefix("info:onGearButtonClick: error in the function Fungal RP Chat wraps") ~= nil, true)
 eq("gear menu: ISContextMenu.get put back after the error", ISContextMenu.get, realMenuGet)
 eq("gear menu: the mod's options still added to vanilla's menu", menu.options[1], "UI_FRPC_Menu_Focus")
+
+-- The case 30 wrapper mod (tests/fixtures/FRPCTestWrapper) --------------------------
+enter("/frpcboom")
+eq("case 30 wrapper: /frpcboom fails in the wrapper, logged as not this mod's",
+    findPrefix("info:onCommandEntered: error in the function Fungal RP Chat wraps") ~= nil, true)
+eq("case 30 wrapper: /frpcboom never reaches vanilla", findPrefix("vanilla:onCommandEntered:"), nil)
+eq("case 30 wrapper: /frpcboom stays in the entry", entry, "/frpcboom")
+
+chat.panel.blinkTabs = {}
+addLine(msg("bob", "frpcboom"), 0)
+eq("case 30 wrapper: frpcboom message fails in the wrapper, logged as not this mod's",
+    findPrefix("info:addLineInChat: error in the function Fungal RP Chat wraps") ~= nil, true)
+eq("case 30 wrapper: frpcboom message still added to ChatLog", find("ChatLog.addVanilla") ~= nil, true)
 
 print(fails == 0 and "ALL PASS" or (fails .. " FAILED"))
 os.exit(fails == 0 and 0 or 1)
