@@ -35,4 +35,6 @@
 - `tests/run-tests.ps1` runs the offline tests (every `tests/test_*.lua`, LuaJIT with stubs). Game-free code in
   `Text.lua` and `Rules.lua` runs as is; code that calls the game, like `ChatHooks.lua`, is tested with stubs
   (`test_chat_hooks.lua`).
+- `tests/fixtures/FRPCTestWrapper`: a test-only chat mod with a bug on purpose (TESTING case 30). The offline tests
+  load it too. Never upload it or move it into `Contents/`.
 - In-game checks are in `TESTING.md`; they need a dedicated server and two clients (`pz-tools\docs\MP-TWO-CLIENTS.md`).
