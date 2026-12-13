@@ -163,3 +163,12 @@ text, so an emoji or added word would break links to the entry.
   its tab check counts tabs by position, which the OOC tab shifts; the grammar fix and the faction/safehouse local
   copy would be lost; and vanilla's `/w` is a private message, not RP whisper. Keeping all five replacements.
 - **By:** Claude, accepted by Fungusfriend
+
+### Development on hold in favor of TICS
+
+- **Date:** 2026-12-13
+- **Decision:** Fungal RP Chat is on hold: no further development, deploys, or Workshop upload for now.
+- **Reason:** TICS: Total Immersive Chat System does almost everything this mod does, and more. Fungusfriend would
+  rather promote it than release a competitor.
+- **Rejected:** Continuing Fungal RP Chat as a competing mod.
+- **By:** Fungusfriend
