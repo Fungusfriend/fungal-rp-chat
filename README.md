@@ -3,8 +3,10 @@
 > [!IMPORTANT]
 > **On hold.** Development has stopped in favor of
 > [TICS: Total Immersive Chat System](https://github.com/Phibonacci/Total-Immersive-Chat-System), which does almost
-> everything this mod does, and more. For roleplay chat in Project Zomboid, use TICS. This mod has not been fully
-> tested; expect bugs.
+> everything this mod does, and more. For roleplay chat in Project Zomboid, use TICS. 
+
+> [!CAUTION]
+> This mod has not been fully tested yet. Expect bugs.
 
 Project Zomboid (Build 42) roleplay chat for multiplayer. Server and client: everyone on the server needs it.
 
