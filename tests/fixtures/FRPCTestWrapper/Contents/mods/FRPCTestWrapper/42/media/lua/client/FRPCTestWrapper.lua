@@ -13,6 +13,7 @@ require "Chat/ISChat"
 
 local function fail()
     local author = nil
+    ---@diagnostic disable-next-line: need-check-nil, undefined-field
     return author:lower() -- indexes nil, like getAuthor():lower() on a message with no author
 end
 
