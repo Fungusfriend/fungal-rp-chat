@@ -114,6 +114,7 @@ function Hooks.passOnCommand(chat)
     if not ok then Hooks.logWrappedError("onCommandEntered", err) end
 end
 
+---@diagnostic disable-next-line: duplicate-set-field
 function ISChat:onCommandEntered()
     local chat = ISChat.instance
     local command = VanillaChat.stripNewlines(chat.textEntry:getText(), hasCap("EmptyLinesInChat"))
@@ -167,6 +168,7 @@ end
 local vanillaFocus = ISChat.focus
 local vanillaUnfocus = ISChat.unfocus
 
+---@diagnostic disable-next-line: duplicate-set-field
 function ISChat:focus()
     vanillaFocus(self)
     if Hooks.draft ~= nil and Hooks.draft ~= "" then
@@ -174,6 +176,7 @@ function ISChat:focus()
     end
 end
 
+---@diagnostic disable-next-line: duplicate-set-field
 function ISChat:unfocus()
     -- unfocus also runs on every click in the world (ISChat.unfocusEvent), when the entry is already empty: only a
     -- focused chat has a message to keep.
@@ -267,6 +270,7 @@ end
 -- blanks a muted author's message, shows the default tab if none is shown yet, blinks the message's tab and adds the
 -- line to the tab's text, which ChatLog.render then replaces with its own.
 local vanillaAddLine = ISChat.addLineInChat
+---@diagnostic disable-next-line: duplicate-set-field
 ISChat.addLineInChat = function(message, tabID)
     local chat = ISChat.instance
     if chat == nil then return end
@@ -288,12 +292,14 @@ end
 
 -- Vanilla saves the settings and rebuilds its tab text; ChatLog then redraws from its entries.
 local vanillaPrefixSettings = ISChat.updateChatPrefixSettings
+---@diagnostic disable-next-line: duplicate-set-field
 function ISChat:updateChatPrefixSettings()
     vanillaPrefixSettings(self)
     ChatLog.refreshPrefixes()
 end
 
 local vanillaContextClear = ISChat.onContextClear
+---@diagnostic disable-next-line: duplicate-set-field
 function ISChat:onContextClear()
     if self.chatText == nil then return end
     vanillaContextClear(self)
@@ -327,6 +333,7 @@ end
 
 -- The OOC tab isn't a Java tab, so don't tell the game it has focus.
 local vanillaActivateView = ISChat.onActivateView
+---@diagnostic disable-next-line: duplicate-set-field
 function ISChat:onActivateView()
     local view = self.tabCnt > 1 and self.panel.activeView and self.panel.activeView.view or self.chatText
     if view ~= nil and view.tabID == ChatLog.OOC_TAB_ID then
@@ -404,6 +411,7 @@ function ISChat:makeFade(fraction)
 end
 
 local vanillaGear = ISChat.onGearButtonClick
+---@diagnostic disable-next-line: duplicate-set-field
 function ISChat:onGearButtonClick()
     -- Catch the menu vanilla builds (ISContextMenu.get clears the menu, so it can't be fetched again afterwards).
     local context = nil

@@ -11,27 +11,28 @@ isDebugEnabled = function() return false end
 SandboxVars = { FungalRPChat = {} }
 local SV = SandboxVars.FungalRPChat
 Keyboard = { KEY_LMENU = 56 }
-getFileReader = function() return nil end
-getFileWriter = function() return nil end
+getFileReader = function(filename, createIfNull) return nil end
+getFileWriter = function(filename, createIfNull, append) return nil end
 local function option(default)
     local o = { value = default }
     o.getValue = function(self) return self.value end
     o.setValue = function(self, v) self.value = v end
-    o.addItem = function() end
+    o.addItem = function(self, name, _isSelected) end
     return o
 end
 PZAPI = { ModOptions = {
-    create = function()
+    create = function(self, modOptionsID, name)
         return {
-            addKeyBind = function(_, _, _, d) return option(d) end,
-            addTickBox = function(_, _, _, d) return option(d) end,
-            addSlider = function(_, _, _, _, _, _, d) return option(d) end,
-            addComboBox = function() return option(1) end,
-            addTextEntry = function(_, _, _, d) return option(d) end,
+            addKeyBind = function(self, id, name, key, _tooltip) return option(key) end,
+            addTickBox = function(self, id, name, value, _tooltip) return option(value) end,
+            addSlider = function(self, id, name, min, max, step, value, _tooltip) return option(value) end,
+            addComboBox = function(self, id, name, _tooltip) return option(1) end,
+            addTextEntry = function(self, id, name, value, _tooltip) return option(value) end,
         }
     end,
     save = function() end,
 } }
+---@diagnostic disable-next-line: duplicate-set-field
 package.preload["PZAPI/ModOptions"] = function() return PZAPI.ModOptions end
 -- For BubbleText: two named colours, three item scripts (one without a texture).
 local colorTable = { red = {255, 0, 0}, blue = {0, 0, 255} }

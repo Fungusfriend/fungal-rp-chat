@@ -96,6 +96,7 @@ end
 
 function Text.getIcon(name)
     if iconMap == nil then buildIconMap() end
+    ---@diagnostic disable-next-line: need-check-nil -- buildIconMap sets it
     return iconMap[string.lower(name)] or nil
 end
 

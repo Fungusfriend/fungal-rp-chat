@@ -13,35 +13,37 @@ package.path = root .. "/shared/?.lua;" .. root .. "/client/?.lua;" .. package.p
 isDebugEnabled = function() return false end
 SandboxVars = { FungalRPChat = {} }
 Keyboard = { KEY_LMENU = 56 }
-getFileReader = function() return nil end
-getFileWriter = function() return nil end
+getFileReader = function(filename, createIfNull) return nil end
+getFileWriter = function(filename, createIfNull, append) return nil end
 local function option(default)
     local o = { value = default }
     o.getValue = function(self) return self.value end
     o.setValue = function(self, v) self.value = v end
-    o.addItem = function() end
+    o.addItem = function(self, name, _isSelected) end
     return o
 end
 PZAPI = { ModOptions = {
-    create = function()
+    create = function(self, modOptionsID, name)
         return {
-            addKeyBind = function(_, _, _, d) return option(d) end,
-            addTickBox = function(_, _, _, d) return option(d) end,
-            addSlider = function(_, _, _, _, _, _, d) return option(d) end,
-            addComboBox = function() return option(1) end,
-            addTextEntry = function(_, _, _, d) return option(d) end,
+            addKeyBind = function(self, id, name, key, _tooltip) return option(key) end,
+            addTickBox = function(self, id, name, value, _tooltip) return option(value) end,
+            addSlider = function(self, id, name, min, max, step, value, _tooltip) return option(value) end,
+            addComboBox = function(self, id, name, _tooltip) return option(1) end,
+            addTextEntry = function(self, id, name, value, _tooltip) return option(value) end,
         }
     end,
     save = function() end,
 } }
+---@diagnostic disable-next-line: duplicate-set-field
 package.preload["PZAPI/ModOptions"] = function() return PZAPI.ModOptions end
 
+---@return any
 getPlayer = function() return nil end -- no role: no capabilities
 getTimestampMs = function() return 1000 end
-getServerOptions = function() return { getInteger = function() return 0 end } end
-doKeyPress = function() end
-showWrongChatTabMessage = function() end
-getText = function(k) return k end
+getServerOptions = function() return { getInteger = function(self, key) return 0 end } end
+doKeyPress = function(doIt) end
+showWrongChatTabMessage = function(actualTabID, rightTabID, chatCommand) end
+getText = function(txt, ...) return txt end
 
 -- Every call the stubs see, in order.
 local calls = {}
@@ -102,14 +104,14 @@ package.preload["ISUI/ISContextMenu"] = function()
     ISContextMenu = { get = realMenuGet }
     return ISContextMenu
 end
-focusOnTab = function() end
+focusOnTab = function(id) end
 local realFocusOnTab = focusOnTab
 
 local sent = {}
 package.preload["FungalRPChat/Net"] = function()
     FungalRPChat.Net = {
-        sendMessage = function(id, body) sent[#sent + 1] = id .. ":" .. body end,
-        setName = function() end,
+        sendMessage = function(streamId, text, origin) sent[#sent + 1] = streamId .. ":" .. text end,
+        setName = function(name) end,
     }
     return FungalRPChat.Net
 end
@@ -128,7 +130,7 @@ package.preload["FungalRPChat/ChatLog"] = function()
     end
     function CL.refreshPrefixes() rec("ChatLog.refreshPrefixes") end
     function CL.clearTab(id) rec("ChatLog.clearTab:" .. id) end
-    function CL.hookTab() end
+    function CL.hookTab(tab) end
     FungalRPChat.ChatLog = CL
     return CL
 end
