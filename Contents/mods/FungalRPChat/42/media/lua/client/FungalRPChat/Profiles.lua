@@ -2,7 +2,7 @@
 -- SPDX-License-Identifier: GPL-3.0-or-later
 
 -- Chat names and name colours of other players, as the server last sent them. Every relayed message also carries
--- the speaker's name and colour, so this mostly matters for vanilla messages, typing indicators and menus.
+-- the speaker's name and colour, so this mostly matters for vanilla messages, typing indicators, and menus.
 
 require "FungalRPChat/Core"
 require "FungalRPChat/Text"

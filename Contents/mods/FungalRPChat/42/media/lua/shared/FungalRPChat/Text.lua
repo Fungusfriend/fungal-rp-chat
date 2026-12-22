@@ -1,7 +1,7 @@
 -- Copyright (C) 2026 Fungusfriend
 -- SPDX-License-Identifier: GPL-3.0-or-later
 
--- Text rules shared by client and server: command parsing, grammar fixes, sanitizing, rich-text escaping and colours.
+-- Text rules shared by client and server: command parsing, grammar fixes, sanitizing, rich-text escaping, and colours.
 -- No game API calls except what's passed in, so the offline tests can run it as is.
 
 require "FungalRPChat/Core"
@@ -57,7 +57,7 @@ local function upperAt(s, i)
     return string.sub(s, 1, i - 1) .. string.upper(string.sub(s, i, i)) .. string.sub(s, i + 1)
 end
 
--- Capitalizes the first letter, if nothing but spaces, quotes and punctuation come before it.
+-- Capitalizes the first letter, if nothing but spaces, quotes, and punctuation come before it.
 function Text.capitalizeFirst(s)
     local i = string.find(s, "%a")
     if i == nil then return s end
@@ -65,7 +65,7 @@ function Text.capitalizeFirst(s)
     return upperAt(s, i)
 end
 
--- Capitalizes the first letter after ". ", "! " or "? " (skipping opening quotes and brackets). An ellipsis
+-- Capitalizes the first letter after ". ", "! ", or "? " (skipping opening quotes and brackets). An ellipsis
 -- ("... ") doesn't start a sentence.
 function Text.capitalizeSentences(s)
     local i = 1

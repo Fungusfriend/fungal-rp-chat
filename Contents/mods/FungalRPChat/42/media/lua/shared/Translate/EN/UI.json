@@ -91,15 +91,15 @@
 
     "UI_FRPC_Guide_FeaturesTitle": "Features",
     "UI_FRPC_Guide_F_Ranges": "Talking ranges",
-    "UI_FRPC_Guide_F_Ranges_desc": "Say, low, whisper and yell each carry a set distance, as do the matching actions. Floors between you shorten it. Deaf characters can't hear speech; hard of hearing ones hear half as far.",
+    "UI_FRPC_Guide_F_Ranges_desc": "Say, low, whisper, and yell each carry a set distance, as do the matching actions. Floors between you shorten it. Deaf characters can't hear speech; hard of hearing ones hear half as far.",
     "UI_FRPC_Guide_F_Placeholders": "Out-of-range conversations",
-    "UI_FRPC_Guide_F_Placeholders_desc": "When you can see someone talking but are too far to hear, their bubble shows [Distant Conversation], [Quiet Conversation] or [Whispering] instead.",
+    "UI_FRPC_Guide_F_Placeholders_desc": "When you can see someone talking but are too far to hear, their bubble shows [Distant Conversation], [Quiet Conversation], or [Whispering] instead.",
     "UI_FRPC_Guide_F_Grammar": "Capitals and quotes",
     "UI_FRPC_Guide_F_Grammar_desc": "Spoken messages get double quotes, and the first letter and each new sentence are capitalised. Turn it off in Options > Mods.",
     "UI_FRPC_Guide_F_Names": "Chat names",
     "UI_FRPC_Guide_F_Names_desc": "/name sets the name shown in chat for this character. A new character starts with their own name again.",
     "UI_FRPC_Guide_F_Colors": "Colours",
-    "UI_FRPC_Guide_F_Colors_desc": "Pick your name colour, which everyone sees in chat and on your bubbles, and your own dialogue, action, quiet and OOC text colours: gear menu > RP Chat settings.",
+    "UI_FRPC_Guide_F_Colors_desc": "Pick your name colour, which everyone sees in chat and on your bubbles, and your own dialogue, action, quiet, and OOC text colours: gear menu > RP Chat settings.",
     "UI_FRPC_Guide_F_Drafts": "Messages stay put",
     "UI_FRPC_Guide_F_Drafts_desc": "Clicking away from the chat keeps what you were typing. Up and Down only go through your history while the history key (default Left Alt) is held.",
     "UI_FRPC_Guide_F_Ooc": "OOC tab",
@@ -117,7 +117,7 @@
     "UI_FRPC_Guide_F_Hover": "Who said that?",
     "UI_FRPC_Guide_F_Hover_desc": "Hover a message in the chat to outline its sender in the world.",
     "UI_FRPC_Guide_F_Bonus": "Roleplay is good for you",
-    "UI_FRPC_Guide_F_Bonus_desc": "Longer actions (/me and the like) can ease boredom, unhappiness and stress, and a little hunger, thirst and tiredness, every few minutes. The server sets the amounts.",
+    "UI_FRPC_Guide_F_Bonus_desc": "Longer actions (/me and the like) can ease boredom, unhappiness, and stress, and a little hunger, thirst, and tiredness, every few minutes. The server sets the amounts.",
     "UI_FRPC_Guide_F_Faction": "Faction and safehouse chat",
     "UI_FRPC_Guide_F_Faction_desc": "People standing near you also hear your /f and /sh messages, as if you had said them quietly."
 }

@@ -9,7 +9,7 @@
 --   /low, /lme, faction,    a quiet "hey"
 --   safehouse
 --   /whisper, /wme, PMs     "psst"
--- Client only: nobody else hears the cue. Your own messages and /looc, /all and admin chat play nothing.
+-- Client only: nobody else hears the cue. Your own messages and /looc, /all, and admin chat play nothing.
 
 require "FungalRPChat/Core"
 require "FungalRPChat/Options"

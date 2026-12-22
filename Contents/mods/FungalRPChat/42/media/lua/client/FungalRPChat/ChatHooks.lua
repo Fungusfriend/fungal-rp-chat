@@ -15,7 +15,7 @@
 --   updateChatPrefixSettings / onContextClear
 --                     run the functions they wrap, then redraw or clear ChatLog's tab.
 --   onTabAdded        adds the OOC tab after the main tab.
---   createChildren    adds the Focus, sound and guide buttons to the title bar.
+--   createChildren    adds the Focus, sound, and guide buttons to the title bar.
 -- Steps of the replaced functions that must stay as vanilla wrote them are in VanillaChat.lua (not GPL; see its
 -- header).
 
@@ -267,7 +267,7 @@ local function blinkIndex(chat, tabID)
 end
 
 -- Vanilla's addLineInChat, or another mod's wrapper of it if that mod's file loaded first. It runs first: vanilla
--- blanks a muted author's message, shows the default tab if none is shown yet, blinks the message's tab and adds the
+-- blanks a muted author's message, shows the default tab if none is shown yet, blinks the message's tab, and adds the
 -- line to the tab's text, which ChatLog.render then replaces with its own.
 local vanillaAddLine = ISChat.addLineInChat
 ---@diagnostic disable-next-line: duplicate-set-field
