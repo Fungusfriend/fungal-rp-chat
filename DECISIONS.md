@@ -27,7 +27,7 @@ text, so an emoji or added word would break links to the entry.
 
 - **Date:** 2026-12-08
 - **Decision:** The mod implements every feature in Fungusfriend's spec, including Focus Mode, Focal Speaker, typing
-  indicators, custom shouts and hover highlighting.
+  indicators, custom shouts, and hover highlighting.
 - **Reason:** Specs are pulled from a combination of gameplay experience, features from other mods, and various other
   forms of inspiration. They form the basis for a full-featured RP chat mod.
 - **Rejected:** None recorded.
@@ -102,9 +102,9 @@ text, so an emoji or added word would break links to the entry.
 ### Ported shout logic in Callout.lua
 
 - **Date:** 2026-12-08
-- **Decision:** The port of vanilla's `IsoGameCharacter.Callout` (radii, megaphone and sneak cases, shout items, voice,
-  `addSound`, the `isCanShout` check and the shout emote) lives in `Callout.lua`, which is (C) The Indie Stone, not GPL,
-  with a GPLv3 section 7 additional permission. `Shouts.lua` keeps only the mod's own code.
+- **Decision:** The port of vanilla's `IsoGameCharacter.Callout` (radii, megaphone, and sneak cases, shout items, voice,
+  `addSound`, the `isCanShout` check, and the shout emote) lives in `Callout.lua`, which is (C) The Indie Stone, not
+  GPL, with a GPLv3 section 7 additional permission. `Shouts.lua` keeps only the mod's own code.
 - **Reason:** It is ported game code. See "Ported game code is not GPL" in pz-tools.
 - **Rejected:** Keeping the port in `Shouts.lua`, a GPL file.
 - **By:** Fungusfriend
@@ -149,14 +149,14 @@ text, so an emoji or added word would break links to the entry.
 ### Wrap ISChat functions unless vanilla's behaviour is what changes
 
 - **Date:** 2026-12-11
-- **Decision:** `addLineInChat`, `updateChatPrefixSettings` and `onContextClear` call the function they replace
+- **Decision:** `addLineInChat`, `updateChatPrefixSettings`, and `onContextClear` call the function they replace
   (vanilla's, or another mod's wrapper whose file loaded first) before the mod's own steps. `onCommandEntered` hands
   slash commands that are neither chat nor mod commands to the function it replaced, before `unfocus` empties the
   entry. `onSwitchStream` and the rest of `onCommandEntered` stay replaced, because vanilla's behaviour there is what
   the mod changes. Of the five functions in [Vanilla chat steps in VanillaChat.lua](#vanilla-chat-steps-in-vanillachatlua),
   only those two are still replaced. New ISChat hooks follow the same rule.
 - **Reason:** A full replacement silently drops other mods' wrappers that loaded earlier, such as custom slash
-  commands, chat filters and loggers. Found in an audit of the five replacements against vanilla `ISChat.lua` (build
+  commands, chat filters, and loggers. Found in an audit of the five replacements against vanilla `ISChat.lua` (build
   26486631). Accepted cost: vanilla lays out each vanilla message once more before `ChatLog.render` replaces it, and
   keeps every message in `chatMessages`, as it does without the mod.
 - **Rejected:** Handing vanilla channels (faction, safehouse, `/all`, `/pm`, admin) to vanilla's `onCommandEntered`:

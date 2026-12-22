@@ -14,7 +14,7 @@ They cover command parsing, grammar fixes, text runs and escaping, colours, hear
 of hearing, placeholders), typing indicator kinds, the action bonus and shout-line splitting, and the chat window
 hooks (`test_chat_hooks.lua`: which input goes to the relay and which to the replaced function, wrap order, errors in
 wrapped functions, tab blinks), with the game API stubbed out. They don't prove the game calls behave as expected:
-the chat window's look, bubbles, UI and networking need the in-game cases.
+the chat window's look, bubbles, UI, and networking need the in-game cases.
 
 ## Setup
 
@@ -24,7 +24,7 @@ the chat window's look, bubbles, UI and networking need the in-game cases.
 - Server `servertest.ini`: `Mods=FungalRPChat` (case 26: `Mods=ChatBubbleFix;FungalRPChat`).
 - A (`admin`) and B (`tester2`, not admin, no `-debug`). Put both characters next to each other unless a case says
   otherwise. Sandbox defaults unless stated (restart the server after changing sandbox options).
-- Watch both clients' `console.txt` for `FungalRPChat`, `ERROR` and `tried to call nil`.
+- Watch both clients' `console.txt` for `FungalRPChat`, `ERROR`, and `tried to call nil`.
 
 ## In-game cases
 
@@ -53,7 +53,7 @@ the chat window's look, bubbles, UI and networking need the in-game cases.
 | 21 | **Invisible.** A `/invisible`: B gets no placeholders or typing indicators from A, but still gets A's messages in range. | |
 | 22 | **Guide.** `?` button and `/rphelp`: both pages render, ranges match the sandbox. | |
 | 23 | **Server log.** `Zomboid\Logs\*FungalRPChat.txt` on the server has one line per RP message. | |
-| 24 | **No errors.** Search both clients' and the server's `console.txt` for `FungalRPChat`, `ERROR` and `tried to call nil`. | |
+| 24 | **No errors.** Search both clients' and the server's `console.txt` for `FungalRPChat`, `ERROR`, and `tried to call nil`. | |
 | 25 | **Bubbles after a timeout, without Chat Bubble Fix.** `Mods=FungalRPChat`. A says something next to B. Time A out on B's client: freeze B for 7 s with pz-tools' `.\scripts\Suspend-PzClient.ps1 B` (A flickers on B when it resumes). A sends `/s hi`, then presses the Shout key. B sees both bubbles over A, in A's name colour. Markup: A says `*red*hot *axe* *waves*`: red text, an axe icon, `*waves*` as text. | |
 | 26 | **With Chat Bubble Fix.** `Mods=ChatBubbleFix;FungalRPChat`, server restarted, both clients rejoined. Same steps as 25. B sees one bubble per message, in A's name colour, and B's `console.txt` has no `[ChatBubbleFix] redrawing` line. | |
 | 27 | **Server commands.** Admin A: `/invisible` toggles invisibility, `/help` lists the server commands, and Alt + Up brings `/help` back. `/foo`: the server's unknown-command reply. `/s hi` from the same entry still goes out as RP say. | |

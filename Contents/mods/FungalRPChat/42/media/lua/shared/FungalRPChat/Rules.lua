@@ -10,7 +10,7 @@ local FRPC = FungalRPChat
 local Rules = {}
 FRPC.Rules = Rules
 
--- What one listener gets for a relayed message: "full", "placeholder" or nil (nothing).
+-- What one listener gets for a relayed message: "full", "placeholder", or nil (nothing).
 --   stream: entry of FRPC.STREAMS (not vanilla)
 --   dist:   FRPC.distance from the speaker
 --   who:    { speaker = bool, deaf = bool, hardOfHearing = bool }

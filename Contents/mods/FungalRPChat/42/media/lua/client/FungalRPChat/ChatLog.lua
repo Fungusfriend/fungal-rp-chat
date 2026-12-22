@@ -89,7 +89,7 @@ function ChatLog.focusFiltered(e)
     return Focus.on and e.dist > Options.focusRange:getValue()
 end
 
--- "show", "dim" (smaller and darker) or "hide". Only relayed messages from others are filtered; shouts always pass.
+-- "show", "dim" (smaller and darker), or "hide". Only relayed messages from others are filtered; shouts always pass.
 function ChatLog.visibility(e)
     if e.kind ~= "rp" or e.mine then return "show" end
     if ChatLog.focusFiltered(e) then

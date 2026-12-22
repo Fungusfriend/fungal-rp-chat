@@ -18,10 +18,10 @@ Project Zomboid (Build 42) roleplay chat for multiplayer. Server and client: eve
 | Private messages | `/pm <user> <text>` (vanilla's `/w` is now the RP whisper). |
 | Out-of-range indicators | A player in sight (45 tiles) but out of range gets a grey bubble: `[Distant Conversation]` (say), `[Quiet Conversation]` (low), `[Whispering]` (whisper). |
 | Name customization | `/name <name>` per character; `/name` alone resets to the character's name. Server can turn it off. |
-| Colours | Gear menu > RP Chat settings: name colour (stored on the server, everyone sees it), and your own dialogue, action, quiet and OOC text colours. 16-colour palette or the colour wheel. |
+| Colours | Gear menu > RP Chat settings: name colour (stored on the server, everyone sees it), and your own dialogue, action, quiet, and OOC text colours. 16-colour palette or the colour wheel. |
 | Colour consistency | Bubbles (RP and vanilla say/shout) are drawn in the speaker's name colour. |
-| Drafts | Clicking away, right-clicking or switching tabs keeps the unsent message. Up/Down only browse history while the history key is held (default Left Alt; Options > Mods). |
-| Grammar | Speech gets double quotes, a capital first letter and capitals after `. ` `! ` `? `. Actions get sentence capitals. Toggle in Options > Mods. |
+| Drafts | Clicking away, right-clicking, or switching tabs keeps the unsent message. Up/Down only browse history while the history key is held (default Left Alt; Options > Mods). |
+| Grammar | Speech gets double quotes, a capital first letter, and capitals after `. ` `! ` `? `. Actions get sentence capitals. Toggle in Options > Mods. |
 | OOC tab | `/looc` (and optionally `/all`) go to an OOC tab. |
 | Focus Mode | Title-bar crosshair button or `/focus`: other players' RP messages beyond the Focus range (default 6) are hidden, or shown smaller and darker (Focus style Dim). Shouts always pass. Turning it off brings hidden messages back. Bubbles of filtered speakers become placeholders. |
 | Always dim | Optional: messages beyond a range (default 12) always in small dark text, Discord `-#` style. |
@@ -30,15 +30,15 @@ Project Zomboid (Build 42) roleplay chat for multiplayer. Server and client: eve
 | Typing indicators | Animated dots over typists. Small grey dots: typing in a channel you're out of range of. Violet `[...]`: a channel you can't read (admin, other faction). |
 | Custom shouts | Options > Mods > Shout lines / Sneak shout lines (`;`-separated). The Shout key picks one at random. |
 | Hover | Hovering a chat message outlines its sender in the world. |
-| Action bonus | `/me`-family actions of 25+ characters ease boredom, unhappiness and stress (Mood, default 5%) and hunger, thirst and fatigue (Needs, default 1%), at most every 120 s. Separate sandbox toggles. |
+| Action bonus | `/me`-family actions of 25+ characters ease boredom, unhappiness, and stress (Mood, default 5%) and hunger, thirst, and fatigue (Needs, default 1%), at most every 120 s. Separate sandbox toggles. |
 | Faction/safehouse local copy | `/f` and `/sh` also go to non-members nearby at `/low` range. |
-| Guide | `?` button, gear menu or `/rphelp`: command cheat sheet (with the server's ranges) and feature list. |
+| Guide | `?` button, gear menu, or `/rphelp`: command cheat sheet (with the server's ranges) and feature list. |
 
 ## How it works
 
 - RP channels don't use vanilla chat. The client sends `sendClientCommand(player, "FungalRPChat", "msg", ...)`; the
-  server (`server/FungalRPChat/Server.lua`) checks range, deafness and invisibility per player and sends each one the
-  message, a placeholder or nothing. Faction, safehouse, `/all`, `/pm` and admin chat still use vanilla chat.
+  server (`server/FungalRPChat/Server.lua`) checks range, deafness, and invisibility per player and sends each one the
+  message, a placeholder, or nothing. Faction, safehouse, `/all`, `/pm`, and admin chat still use vanilla chat.
 - The chat window keeps its own entry list per tab (`ChatLog.lua`) and rebuilds the text from the entries that pass
   the filters. That's what lets Focus Mode hide and restore messages, and the hover find the message under the mouse.
 - Names and name colours live in global ModData `FungalRPChat` on the server, per username, tied to the character
@@ -49,7 +49,7 @@ Project Zomboid (Build 42) roleplay chat for multiplayer. Server and client: eve
 
 - `ISChat`, replaced: `onCommandEntered` (slash commands that are neither chat nor the mod's own still go to the
   function it replaced) and `onSwitchStream`. Wrapped, calling the function they replace (vanilla's, or another mod's
-  wrapper): `focus`, `unfocus`, `onPressUp` and `onPressDown` (only while the history key is held), `addLineInChat`,
+  wrapper): `focus`, `unfocus`, `onPressUp`, and `onPressDown` (only while the history key is held), `addLineInChat`,
   `updateChatPrefixSettings`, `onContextClear`, `createTab`, `onTabAdded`, `onActivateView`, `initChat`,
   `createChildren`, `makeFade`, `onGearButtonClick`. Other chat mods that replace these will conflict. The steps of
   the replaced ones that must match vanilla are in `VanillaChat.lua` (see License).
@@ -65,7 +65,7 @@ Project Zomboid (Build 42) roleplay chat for multiplayer. Server and client: eve
 
 Sandbox (page Fungal RP Chat, server): ranges (Say, Low, Whisper, Yell, Local OOC, Visible), placeholder bubbles,
 typing indicators, faction/safehouse local copies, yell zombie radius (30), custom names and max name length (32),
-custom shouts, mood/needs bonus toggles and amounts (5 / 1 %), bonus cooldown (120 s) and minimum length (25).
+custom shouts, mood/needs bonus toggles and amounts (5 / 1 %), bonus cooldown (120 s), and minimum length (25).
 
 Options > Mods (each player): history key, audible notifications, grammar fixes, Focus range and style, always dim
 and its range, typing indicators, `/all` in the OOC tab, shout lines, sneak shout lines.
@@ -94,7 +94,7 @@ Text colours: `Zomboid\Lua\FungalRPChat.ini`.
 
 ## Contributing
 
-Bug reports, fixes and translations are welcome: see the shared
+Bug reports, fixes, and translations are welcome: see the shared
 [contributing guide](https://github.com/Fungusfriend/.github/blob/main/CONTRIBUTING.md).
 
 ## License
@@ -115,5 +115,5 @@ Three files port code from Project Zomboid, which belongs to The Indie Stone:
 These files are not licensed under the GPL; their headers say so.
 
 Additional permission under GNU GPL version 3 section 7: If you modify this mod, or any covered work, by combining it
-with `BubbleText.lua`, `Callout.lua` or `VanillaChat.lua` (or a modified version of them), containing parts covered by the terms of
+with `BubbleText.lua`, `Callout.lua`, or `VanillaChat.lua` (or a modified version of them), containing parts covered by the terms of
 Project Zomboid's licence, the licensors of this mod grant you additional permission to convey the resulting work.

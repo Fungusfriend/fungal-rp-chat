@@ -1,8 +1,8 @@
 -- Copyright (C) 2026 Fungusfriend
 -- SPDX-License-Identifier: GPL-3.0-or-later
 
--- Client side of the server relay: sends chat, typing state, names and colours, and hands what the server sends to
--- the chat log, bubbles, typing indicators and notifications. Command list: see server/FungalRPChat/Server.lua.
+-- Client side of the server relay: sends chat, typing state, names, and colours, and hands what the server sends to
+-- the chat log, bubbles, typing indicators, and notifications. Command list: see server/FungalRPChat/Server.lua.
 
 require "FungalRPChat/Core"
 require "FungalRPChat/Profiles"

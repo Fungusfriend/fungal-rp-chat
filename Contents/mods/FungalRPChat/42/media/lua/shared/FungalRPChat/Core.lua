@@ -1,9 +1,9 @@
 -- Copyright (C) 2026 Fungusfriend
 -- SPDX-License-Identifier: GPL-3.0-or-later
 
--- Shared namespace, chat streams and sandbox lookups for Fungal RP Chat.
+-- Shared namespace, chat streams, and sandbox lookups for Fungal RP Chat.
 --
--- RP channels (say, low, whisper, yell, the /me family and /looc) don't use vanilla chat: the client sends them to
+-- RP channels (say, low, whisper, yell, the /me family, and /looc) don't use vanilla chat: the client sends them to
 -- the server with sendClientCommand, and the server relays them to the players in range (Server.lua). Vanilla
 -- channels (faction, safehouse, /all, private messages, admin) still go through the game's own chat.
 

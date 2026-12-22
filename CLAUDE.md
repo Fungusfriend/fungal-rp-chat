@@ -19,15 +19,15 @@
 - Kahlua strings are Java strings: non-ASCII characters are written literally (see `Text.QUOTE_CHARS`), never as
   byte escapes. `"\160"` is one NBSP char.
 - ISRichTextPanel trims run edges: use `Text.padRun` for coloured runs, `Text.escapeRich` for user text.
-- Server trusts nothing from clients: stream ids, lengths, colours and names are validated in `Server.lua`.
+- Server trusts nothing from clients: stream ids, lengths, colours, and names are validated in `Server.lua`.
 - Translation keys: `IGUI_FRPC_*` (IG_UI.json), `UI_FRPC_*` (UI.json), `ContextMenu_FRPC_*`, `Sandbox_FungalRPChat_*`.
-- License: GPL-3.0-or-later, except `BubbleText.lua`, `Callout.lua` and `VanillaChat.lua` (ported game code, The Indie Stone's; see
+- License: GPL-3.0-or-later, except `BubbleText.lua`, `Callout.lua`, and `VanillaChat.lua` (ported game code, The Indie Stone's; see
   README License). New code ported from the game (Java or vanilla Lua) goes in one of those or another file headed the
   same way, never in a GPL file. A replaced vanilla function keeps its vanilla steps in `VanillaChat.lua`.
 - An ISChat hook calls the function it replaces (saved when the file loads), unless vanilla's behaviour is the thing it
   changes. Replacing drops other mods' wrappers that loaded earlier (`DECISIONS.md`).
 - Java names used from Lua were checked against the build 26486631 bytecode dump. Re-check after a game update,
-  especially `IsoGameCharacter.Callout` (ported in `Callout.lua`), `ChatUtility.parseStringForChatBubble` and
+  especially `IsoGameCharacter.Callout` (ported in `Callout.lua`), `ChatUtility.parseStringForChatBubble`, and
   `RangeBasedChat.selectFont` (ported in `BubbleText.lua`) and `SayChat` / `ShoutChat.getDefaultSettings`
   (`Bubbles.FORMATS`).
 

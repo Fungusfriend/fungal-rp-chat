@@ -1,7 +1,7 @@
 -- Copyright (C) 2026 Fungusfriend
 -- SPDX-License-Identifier: GPL-3.0-or-later
 
--- RP Chat guide (chat window "?" button, gear menu or /rphelp). Two pages:
+-- RP Chat guide (chat window "?" button, gear menu, or /rphelp). Two pages:
 --   Commands: every chat command with its shortcuts and range, built from FRPC.STREAMS and the server's sandbox
 --             ranges so the numbers are the ones in effect.
 --   Features: what the mod does and where its settings are.
